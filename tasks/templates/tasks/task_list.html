@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management | Django ORM</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            padding: 32px 16px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        /* Top Navy Header Banner */
+        .header {
+            background-color: #0f3a63;
+            color: #ffffff;
+            padding: 28px 32px;
+            border-radius: 10px 10px 0 0;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .header p {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+        /* Two-Column Workspace */
+        .workspace {
+            background-color: #f8fafc;
+            padding: 28px 32px;
+            border-radius: 0 0 10px 10px;
+            border: 1px solid #e2e8f0;
+            border-top: none;
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 24px;
+        }
+        @media (max-width: 768px) {
+            .workspace { grid-template-columns: 1fr; }
+        }
+        /* White Cards */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+        .card h2 {
+            font-size: 17px;
+            color: #0f3a63;
+            margin-bottom: 18px;
+        }
+        /* Form Inputs & Button */
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 18px;
+            outline: none;
+        }
+        input[type="text"]:focus {
+            border-color: #1665b8;
+            box-shadow: 0 0 0 3px rgba(22, 101, 184, 0.12);
+        }
+        button {
+            background-color: #1665b8;
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #125296;
+        }
+        /* Status Pill Badge */
+        .badge {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #166534;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+        /* Record Box */
+        .record-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 6px 16px;
+            margin-bottom: 14px;
+            background-color: #ffffff;
+        }
+        .record-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+        .record-row:last-child {
+            border-bottom: none;
+        }
+        .record-label {
+            color: #64748b;
+        }
+        .record-value {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .done {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+        .actions a {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            margin-left: 12px;
+        }
+        .btn-toggle { color: #1665b8; }
+        .btn-delete { color: #dc2626; }
+        .footer-note {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Task Management System</h1>
+            <p>Django ORM Database Platform | Live SQLite Demonstration</p>
+        </div>
+
+        <div class="workspace">
+            <!-- Left Card: Create Form -->
+            <div class="card">
+                <h2>Add Task Details</h2>
+                <form method="POST">
+                    {% csrf_token %}
+                    <label for="title">Task Title</label>
+                    <input type="text" id="title" name="title" placeholder="e.g. General service and oil change" required>
+                    <button type="submit">Save Details</button>
+                </form>
+                <div class="footer-note">Django ORM Database | Local development server</div>
+            </div>
+
+            <!-- Right Card: Saved Database Records -->
+            <div class="card">
+                <h2>Saved Task Records</h2>
+                <span class="badge">{{ tasks|length }} saved record{{ tasks|length|pluralize }}</span>
+
+                {% for task in tasks %}
+                    <div class="record-box">
+                        <div class="record-row">
+                            <span class="record-label">Task</span>
+                            <span class="record-value {% if task.completed %}done{% endif %}">{{ task.title }}</span>
+                        </div>
+                        <div class="record-row">
+                            <span class="record-label">Created</span>
+                            <span class="record-value">{{ task.created_at|date:"d M Y, H:i" }}</span>
+                        </div>
+                        <div class="record-row">
+                            <span class="record-label">Status</span>
+                            <span class="record-value">{% if task.completed %}Completed{% else %}Pending{% endif %}</span>
+                        </div>
+                        <div class="record-row">
+                            <span class="record-label">Actions</span>
+                            <div class="actions">
+                                <a class="btn-toggle" href="{% url 'toggle_task' task.pk %}">
+                                    {% if task.completed %}Undo{% else %}Mark Done{% endif %}
+                                </a>
+                                <a class="btn-delete" href="{% url 'delete_task' task.pk %}">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p style="font-size: 13px; color: #64748b;">No records saved yet. Use the form on the left to add one.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
