@@ -134,11 +134,20 @@
             text-decoration: line-through;
             color: #94a3b8;
         }
-        .actions a {
-            text-decoration: none;
+        .actions {
+            display: flex;
+            gap: 12px;
+        }
+        .action-form {
+            display: inline;
+        }
+        .actions button {
+            background: none;
+            border: 0;
+            padding: 0;
             font-size: 13px;
             font-weight: 600;
-            margin-left: 12px;
+            cursor: pointer;
         }
         .btn-toggle { color: #1665b8; }
         .btn-delete { color: #dc2626; }
@@ -191,10 +200,16 @@
                         <div class="record-row">
                             <span class="record-label">Actions</span>
                             <div class="actions">
-                                <a class="btn-toggle" href="{% url 'toggle_task' task.pk %}">
+                                <form class="action-form" method="post" action="{% url 'toggle_task' task.pk %}">
+                                    {% csrf_token %}
+                                    <button class="btn-toggle" type="submit">
                                     {% if task.completed %}Undo{% else %}Mark Done{% endif %}
-                                </a>
-                                <a class="btn-delete" href="{% url 'delete_task' task.pk %}">Delete</a>
+                                    </button>
+                                </form>
+                                <form class="action-form" method="post" action="{% url 'delete_task' task.pk %}">
+                                    {% csrf_token %}
+                                    <button class="btn-delete" type="submit">Delete</button>
+                                </form>
                             </div>
                         </div>
                     </div>
