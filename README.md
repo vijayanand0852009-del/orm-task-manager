@@ -1,57 +1,93 @@
-# ORM Task Manager
+ORM Task Manager
 
-A simple Django web app demonstrating Create, Read, Update, and Delete (CRUD) operations through the Django ORM.
+## Date:8/10/2026
 
-## Features
+## AIM
 
-- Create tasks from the home page
-- View saved tasks, newest first
-- Mark a task complete or undo completion
-- Delete a task
-- Manage tasks in the Django admin
-- Automated tests for the main task actions
+To develop a Django web application to create, retrieve, update, and delete task data using Object Relational Mapping (ORM).
 
-## Technology
+## DESIGN STEPS
 
-- Python
-- Django
-- SQLite
-- HTML and CSS
+### STEP 1:
 
-## Run locally
+Clone the project from GitHub and open it in a code editor.
 
-1. Clone this repository and open its folder.
-2. Create and activate a virtual environment.
-3. Install Django:
+### STEP 2:
 
-   ```bash
-   pip install django
-   ```
+Create the Django project configuration and the `tasks` application.
 
-4. Apply database migrations:
+### STEP 3:
 
-   ```bash
-   python manage.py migrate
-   ```
+Define the Task model with fields for the task title, completion status, and creation time.
 
-5. Start the development server:
+### STEP 4:
 
-   ```bash
-   python manage.py runserver
-   ```
+Register the Task model in `admin.py` and create the views, URLs, and template for the task manager.
 
-6. Visit `http://127.0.0.1:8000/` in your browser.
+### STEP 5:
 
-## Run tests
+Detect model changes and create migration files that describe the database schema.
 
-```bash
-python manage.py test
-```
+### STEP 6:
 
-## Admin panel
+Execute the migration files to create and update the SQLite database.
 
-Create an administrator account, then visit `/admin/`:
+### STEP 7:
 
-```bash
-python manage.py createsuperuser
-```
+Create a superuser to manage task records through the Django admin interface.
+
+### STEP 8:
+
+Run the Django development server and use the home page to add tasks, mark tasks complete or incomplete, and delete tasks.
+ORM Task Manager
+
+## Date:
+
+## AIM
+
+To develop a Django web application to create, retrieve, update, and delete task data using Object Relational Mapping (ORM).
+
+## DESIGN STEPS
+
+### STEP 1:
+
+Clone the project from GitHub and open it in a code editor.
+
+### STEP 2:
+
+Create the Django project configuration and the `tasks` application.
+
+### STEP 3:
+
+Define the Task model with fields for the task title, completion status, and creation time.
+
+### STEP 4:
+
+Register the Task model in `admin.py` and create the views, URLs, and template for the task manager.
+
+### STEP 5:
+
+Detect model changes and create migration files that describe the database schema.
+
+### STEP 6:
+
+Execute the migration files to create and update the SQLite database.
+
+### STEP 7:
+
+Create a superuser to manage task records through the Django admin interface.
+
+### STEP 8:
+
+Run the Django development server and use the home page to add tasks, mark tasks complete or incomplete, and delete tasks.
+PROGRAM:
+<img width="1915" height="1030" alt="Screenshot 2026-12-08 221411" src="https://github.com/user-attachments/assets/6fa498c3-ad1c-4468-a1e2-0fe3a3ec3817" />
+<img width="810" height="672" alt="Screenshot 2026-12-09 160841" src="https://github.com/user-attachments/assets/24c2c54f-68a1-434f-9838-21ee2f453fe0" />
+<img width="1152" height="852" alt="Screenshot 2026-12-09 161111" src="https://github.com/user-attachments/assets/14c24ac2-8885-46a3-9541-fa9c03c9e373" />
+
+OUTPUT:
+<img width="1900" height="1008" alt="image" src="https://github.com/user-attachments/assets/422ed3bb-c204-403d-a0a1-a563f559409f" />
+
+RESULT:
+
+Thus, the Django ORM Task Manager application for performing CRUD operations on task data has been executed successfully
